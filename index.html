@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Baby Nieza 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle, #fff0f3 0%, #ffc2d1 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Floating Background Decor */
+        .bg-decor {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .item {
+            position: absolute;
+            font-size: 2.5rem;
+            animation: float 8s infinite ease-in-out;
+            opacity: 0.6;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+            50% { transform: translateY(-30px) rotate(15deg) scale(1.1); }
+        }
+
+        /* The Bouquet Wrapper */
+        .bouquet-wrap {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: sway 4s infinite ease-in-out;
+        }
+
+        @keyframes sway {
+            0%, 100% { transform: rotate(-1deg); }
+            50% { transform: rotate(1deg); }
+        }
+
+        /* Flower Arrangement */
+        .flowers-area {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            width: 280px;
+            height: 220px;
+            background: rgba(255, 182, 193, 0.3);
+            border-radius: 50% 50% 0 0;
+            padding: 20px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .moonflower {
+            font-size: 2.5rem;
+            margin: -8px;
+            filter: drop-shadow(0 0 8px #fff);
+            transition: transform 0.3s;
+            cursor: heart;
+        }
+
+        .moonflower:hover {
+            transform: scale(1.3) rotate(10deg);
+        }
+
+        /* Glitter Pink Wrapper */
+        .wrapper-paper {
+            width: 320px;
+            height: 200px;
+            background: linear-gradient(135deg, #ff8fab 0%, #ffb7c5 50%, #ff8fab 100%);
+            clip-path: polygon(0% 0%, 100% 0%, 80% 100%, 20% 100%);
+            margin-top: -60px;
+            position: relative;
+            z-index: 4;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            /* Glitter Texture Overlay */
+            background-image: url('https://www.transparenttextures.com/patterns/stardust.png');
+            border: 2px solid rgba(255,255,255,0.4);
+        }
+
+        .ribbon {
+            width: 340px;
+            height: 30px;
+            background: #d63384;
+            margin-top: -40px;
+            z-index: 6;
+            border-radius: 50px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 1rem;
+            letter-spacing: 2px;
+        }
+
+        /* Handwritten Letter */
+        .handwritten-note {
+            background: #fffdf2;
+            padding: 25px;
+            width: 300px;
+            margin-top: 30px;
+            box-shadow: 5px 10px 25px rgba(0,0,0,0.1);
+            transform: rotate(-1deg);
+            border-left: 5px solid #ffb7c5;
+            text-align: center;
+        }
+
+        .handwritten-note p {
+            font-size: 2rem;
+            color: #c9184a;
+            margin: 0;
+            font-family: 'Great Vibes', cursive;
+        }
+
+        .blush-text {
+            margin-top: 15px;
+            font-size: 0.9rem;
+            color: #ff4d6d;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-decor">
+        <span class="item" style="top: 10%; left: 15%;">🐱</span>
+        <span class="item" style="top: 25%; right: 10%; animation-delay: 1s;">🎈</span>
+        <span class="item" style="bottom: 20%; left: 10%; animation-delay: 2s;">🍰</span>
+        <span class="item" style="bottom: 10%; right: 15%; animation-delay: 3s;">🐱</span>
+        <span class="item" style="top: 50%; right: 5%;">🎈</span>
+        <span class="item" style="bottom: 40%; left: 5%;">💖</span>
+    </div>
+
+    <div class="bouquet-wrap">
+        <div class="flowers-area" id="flower-container">
+            </div>
+        
+        <div class="wrapper-paper"></div>
+        
+        <div class="ribbon">FOR BABY NIEZA</div>
+
+        <div class="handwritten-note">
+            <p>Iloveyousomuch, baby Nieza.</p>
+        </div>
+        
+        <div class="blush-text">✨ Move your mouse to see the magic ✨</div>
+    </div>
+
+    <script>
+        const container = document.getElementById('flower-container');
+        // We use 🌸 to represent pink moonflowers for visual aesthetic
+        for (let i = 0; i < 24; i++) {
+            const flower = document.createElement('span');
+            flower.className = 'moonflower';
+            flower.innerHTML = '🌸';
+            // Randomly tilt each flower slightly for a natural look
+            flower.style.transform = `rotate(${Math.floor(Math.random() * 40) - 20}deg)`;
+            container.appendChild(flower);
+        }
+
+        // Particle effect for extra "Kilig"
+        document.addEventListener('mousemove', (e) => {
+            const sparkle = document.createElement('div');
+            sparkle.innerHTML = '✨';
+            sparkle.style.position = 'fixed';
+            sparkle
